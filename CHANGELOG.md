@@ -5,7 +5,8 @@
 - `pondus` 1.6.0: a withholding row carries its `taxRegime`, the regime's identifier as printed,
   so Pondus can pair a charge with the credit that returns it. After importing a statement that
   charges or credits one, `pondus-import` reads `get_pending_withholdings` and says whether the
-  credit arrived; `pondus-review` reports a withholding whose credit did not.
+  credit arrived; `pondus-review` reports a withholding whose credit did not. A charge the user
+  moves to their tax return in Pondus is reported under `toDeclare` with `claimedByUser`.
 
 ## 2026-12-10 (balances close, every payee checked)
 
