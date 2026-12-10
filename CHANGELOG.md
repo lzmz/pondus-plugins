@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-10 (withholdings to be credited back)
+
+- `pondus` 1.6.0: a withholding row carries its `taxRegime`, the regime's identifier as printed,
+  so Pondus can pair a charge with the credit that returns it. After importing a statement that
+  charges or credits one, `pondus-import` reads `get_pending_withholdings` and says whether the
+  credit arrived; `pondus-review` reports a withholding whose credit did not.
+
 ## 2026-12-10 (balances close, every payee checked)
 
 - `pondus` 1.5.0: `pondus-import` treats the balance check after importing as part of closing a

@@ -31,7 +31,9 @@ the user's own notes (SKILL "Notes on each source"), never here.
   `documentFacts.printedNetPay`. Bonus payslips are separate files and separate pay days.
 - Withholding credits and debits are `tax_withholding` (inflow for the credit, outflow for the
   debit), not a refund or an expense. So is a perception: a tax collected on account of another
-  tax, such as income tax.
+  tax, such as income tax. Send its `taxRegime`: the regime's identifier as printed (a resolution
+  number, say), without the charge or credit prefix and without the rate, so a charge and the
+  credit that returns it give the same value.
 - A payment printed twice with the same date and amount is two payments: send both rows. The
   extra one leaves a credit balance on the card.
 - A card's credit balance returned to the bank undoes a payment: `debt_payment` outflow, not a

@@ -207,6 +207,10 @@ against itself, not what the account stores.
   debts: compare with the total to pay. Report each currency's figure and the printed one. A
   small gap usually starts in an earlier statement: check earlier statement dates to find
   where, and fix the cause, never the total.
+- `get_pending_withholdings` after a statement that charges or credits a withholding: say whether
+  the credit it should have brought arrived. A charge marked `overdue` means a later statement came
+  without its credit; tell the user, who checks it with the bank or claims it on their tax return.
+  `toDeclare` is what no account ever credits back, by year. Never add a movement to close one.
 - `check_payslip` on each pay day: the payslip net should match a bank credit. Say whether each
   payslip of the period is on file and whether it matches.
 - `get_setup_gaps`: accounts without an opening balance, and movements left without a

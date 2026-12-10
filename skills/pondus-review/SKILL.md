@@ -27,7 +27,7 @@ figure is in. Work only through the Pondus connector tools (named like `get_setu
   range in the period.
 - `search_transactions` for the period's largest movements and anything new: a payee not seen
   before, a subscription that started, a refund, an installment plan that began
-  (`get_debt_summary`).
+  (`get_debt_summary`), a withholding whose credit did not arrive (`get_pending_withholdings`).
 
 ## 2. Plans
 
