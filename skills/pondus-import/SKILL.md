@@ -146,8 +146,9 @@ the user already has, and anything that does not is reported up front.
   category says what it was.
 - A cash withdrawal is `cash_withdrawal`; Pondus pairs it with the cash account.
 - Money that comes back undoing an earlier movement keeps that movement's type with the
-  opposite flow: a cancelled transfer or a credit balance returned to the bank is
-  `account_transfer`, and a charge returned is `refund`. Every movement type and flow tells
+  opposite flow: a cancelled transfer is `account_transfer` inflow, a card's credit balance
+  returned to the bank undoes a payment and is `debt_payment` outflow, and a charge returned is
+  `refund`. Every movement type and flow tells
   Pondus which way the balance moves, so never pick one for its label.
 
 ### Money that comes back
