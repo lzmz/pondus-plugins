@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-10 (balances close, every payee checked)
+
+- `pondus` 1.5.0: `pondus-import` treats the balance check after importing as part of closing a
+  statement, per currency, and always calibrates with the whole previous statement. It goes
+  through the preview's `historyMismatches` instead of looking payees up one by one, refuses a
+  preview with `ledgerMismatches`, creates a specific rule ahead of a broader one with
+  `beforeRuleId`, and lets Pondus pair cash withdrawals with the cash account. New guidance on
+  money sent to people (`other`, never `account_transfer`) and on money that comes back (gift,
+  share paid back, own money returning). `reference/reading-statements.md` adds that a payment
+  printed twice is two payments, a credit balance a card returns undoes a payment, and a tax
+  collected on account of another is a withholding.
+
 ## 2026-11-26 (whole history needs no opening balance)
 
 - `pondus` 1.4.0: an account without an opening balance counts its whole history, so

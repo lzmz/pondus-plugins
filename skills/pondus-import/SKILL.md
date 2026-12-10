@@ -109,23 +109,27 @@ an extraction that fails a check without telling the user what does not add up.
 Do this before showing the user any preview, not when they ask. New rows must look like the rows
 the user already has, and anything that does not is reported up front.
 
-- **Calibrate each source once per session.** Submit and preview the source's previous
-  statement (see "Calibrating a new bank" below); every row must come back already on file.
-  Then read the stored rows of that statement with `search_transactions` on the account and
-  compare kind, date and reference with your extraction: taxes, withholding lines, payments,
-  installments, cash withdrawals. Match what is stored (for example, withholding debit and
-  credit lines use movement type `tax_withholding`, and a withholding base printed in
-  parentheses is dropped from the reference). Adjust your extraction, never the stored data.
-- **Read `get_payee_history`** for every payee that is new, a person, a large one-off, a
-  transfer or an income. Compare the kind as well as the category: a payee can be an expense
-  for years and still come out of the preview as a transfer.
+- **Calibrate each source once per session, always with the whole previous statement.** Submit
+  and preview the source's previous statement the same way as the new one; every row must come
+  back already on file. Comparing references by hand is not enough: it misses the kinds, dates
+  and amounts the preview compares. A row that does not come back as on file shows where your
+  reading differs from what Pondus stored (case, a wrapped line, a dropped base, a movement
+  type); adjust your extraction, never the stored data, then do the new statement. Skip the
+  calibration only when the previous statement is not on file; then say so.
+- **Every payee is checked against its history by the preview.** `preview_import` returns
+  `historyMismatches`: each row whose category or kind differs from what the user settled on
+  for that payee over the two years before the statement. Go through every one of them. Read
+  `get_payee_history` for those and for payees the preview cannot judge: new ones, a person, a
+  large one-off, money that may come back.
 - **Look at the whole household, not only the account being imported.** In `get_setup_context`
   and `get_account_balances` look for negative balances (cash, wallets), accounts that hold a
   currency but have no statements in it, and opening balances without a date. Report them in
   your first message.
-- **Follow the money across accounts.** A line that moves money to or from an account with no
-  statements (a cash withdrawal, a transfer to a broker or wallet) needs its other leg: look for
-  it in the other account (`search_transactions`, `linkedPair`) and offer to add it when it is
+- **Follow the money across accounts.** A cash withdrawal goes to the household's cash account
+  as a transfer with both legs when there is one: the preview shows that leg as `otherLeg`. When
+  there is no cash account, offer to create one. Any other line that moves money to or from an
+  account with no statements (a transfer to a broker or wallet) needs its other leg: look for it
+  in the other account (`search_transactions`, `linkedPair`) and offer to add it when it is
   missing. For salary, see how the previous pay day was matched (`check_payslip`) before saying
   a credit is missing.
 - **Currencies without statements.** If an account holds a currency whose statements the user
@@ -134,6 +138,29 @@ the user already has, and anything that does not is reported up front.
   the user reads in their app (step 6) and a periodic reconciliation line for small yields.
 - Show what you found as one list next to the previews: the row, what the history says, what you
   propose.
+
+## 3c. Movement types that are easy to get wrong
+
+- `account_transfer` is only money between two of the user's own accounts. Money sent to or
+  received from another person is `other`, with its flow, never `account_transfer`; its
+  category says what it was.
+- A cash withdrawal is `cash_withdrawal`; Pondus pairs it with the cash account.
+- Money that comes back undoing an earlier movement keeps that movement's type with the
+  opposite flow: a cancelled transfer or a credit balance returned to the bank is
+  `account_transfer`, and a charge returned is `refund`. Every movement type and flow tells
+  Pondus which way the balance moves, so never pick one for its label.
+
+### Money that comes back
+
+When money arrives from someone after the user paid for something, ask which of these it is
+instead of guessing, and follow the answer for that payee from then on:
+
+1. **A gift or a payment to the user** (nothing was paid for them): `other` inflow, an income
+   category.
+2. **Someone paying back their share** of something the user paid: `refund` inflow, in the
+   category of what was paid, so the spending nets.
+3. **Money the user lent or moved returning**: `account_transfer` inflow only when the user
+   tracks that money as an account of theirs in Pondus; otherwise ask whether it is 1 or 2.
 
 ## 4. Import through Pondus
 
@@ -152,13 +179,15 @@ For each statement:
    a multi-account file names its account. The preview lists movements a page at a time: call it again with `nextOffset`
    as `offset` and the same arguments to see the rest; that keeps the same `previewId`.
 4. Show the user, per statement: how many rows import, how many are skipped as already on
-   file, the rows refused and why, and whether the count and balances reconcile. If they do
-   not, the preview is not ready: explain the gap, and preview again with
-   `acceptDiscrepancies` only if the user still wants it imported.
-5. Before proposing a change of category or kind for any payee, read `get_payee_history` (step
-   3b). Follow a consistent history; ask when it is mixed, new, a person, a large one-off, or
-   money that may come back. Do not accept the preview's default category or kind unchecked.
-   List the changes you propose and why.
+   file, the rows refused and why, the history mismatches, and whether the count and balances
+   reconcile. If they do not, the preview is not ready: explain the gap, and preview again with
+   `acceptDiscrepancies` only if the user still wants it imported. A row in
+   `ledgerMismatches` would move the account's balance against what the statement prints; it
+   cannot be accepted. Correct its movement type or flow and submit the document again.
+5. Propose a category or kind for every history mismatch and every payee step 3b left to
+   check. Follow a consistent history; ask when it is mixed, new, a person, a large one-off, or
+   money that comes back (see "Money that comes back" below). Do not accept the preview's
+   default category or kind unchecked. List the changes you propose and why.
 6. Once the user says yes, `import_draft` with the `previewId` they saw. If some rows fail the
    draft stays: preview it again to retry them. Then apply the approved category changes:
    `categorize_movements` gives one category to many movements at once, `update_transaction`
@@ -167,17 +196,16 @@ For each statement:
 Import one statement at a time so each preview stays readable. Keep the `importRunId` each
 `import_draft` returns: it is how an import is taken back (step 5b).
 
-**Calibrating a source.** The first time you read a source in a session, submit the previous
-statement the same way and preview it: every row must come back as already on file. A row
-that does not shows where your reading differs from what Pondus stored; adjust the reading,
-not the data, then do the new one.
-
 ## 5. Check after importing
 
+A statement is closed only when this step passes. A preview that reconciles checks the document
+against itself, not what the account stores.
+
 - `get_account_balances` with `asOf` = the statement's last day (the close date for cards),
-  against the printed closing balance. Cards are debts: compare with the total to pay. A small
-  gap usually starts in an earlier statement: check earlier statement dates to find where, and
-  fix the cause, never the total.
+  against the printed closing balance, for every currency the statement prints. Cards are
+  debts: compare with the total to pay. Report each currency's figure and the printed one. A
+  small gap usually starts in an earlier statement: check earlier statement dates to find
+  where, and fix the cause, never the total.
 - `check_payslip` on each pay day: the payslip net should match a bank credit. Say whether each
   payslip of the period is on file and whether it matches.
 - `get_setup_gaps`: accounts without an opening balance, and movements left without a
@@ -226,12 +254,14 @@ balances before changing it.
 - `get_rule_suggestions` lists references that repeat and that the user files under a
   category the rules do not give.
 - Test the terms with `preview_categorization_rule`; avoid short `contains` terms that catch
-  unrelated names.
+  unrelated names. Its `caughtFirstBy` lists the saved rules that already catch those
+  movements and would win over a new rule. Say so, and when the new rule is the more specific
+  one, create it with `beforeRuleId` set to the first of them.
 - With the user's yes: `create_categorization_rule` or `update_categorization_rule` (the whole
   term list is replaced, so send the existing terms plus the new ones), then
-  `reorder_categorization_rules` if it must run before a broader rule, then
   `apply_rule_to_uncategorized` (count first, apply after a yes). Rules only affect new
-  movements and those still without a category.
+  movements and those still without a category. `reorder_categorization_rules` moves rules
+  that already exist.
 
 ## 8. Report
 
@@ -256,5 +286,7 @@ accounts; an exchange converts one currency into another and may sit in one acco
 - Delete movements to make a balance match, or delete anything without the user's yes.
 - Use any way into Pondus other than its connector.
 - Show a preview before comparing the rows with what is already on file (step 3b), or accept the
-  preview's default category or kind without reading the payee's history.
+  preview's default category or kind without going through its history mismatches.
+- Call a statement imported or closed before `get_account_balances` matches each currency's
+  printed balance (step 5).
 - Rebuild a currency's balance from statements in another currency.

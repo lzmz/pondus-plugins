@@ -30,7 +30,14 @@ the user's own notes (SKILL "Notes on each source"), never here.
 - A payslip: one row per earning and deduction line, and the printed net pay in
   `documentFacts.printedNetPay`. Bonus payslips are separate files and separate pay days.
 - Withholding credits and debits are `tax_withholding` (inflow for the credit, outflow for the
-  debit), not a refund or an expense.
+  debit), not a refund or an expense. So is a perception: a tax collected on account of another
+  tax, such as income tax.
+- A payment printed twice with the same date and amount is two payments: send both rows. The
+  extra one leaves a credit balance on the card.
+- A card's credit balance returned to the bank undoes a payment: `debt_payment` outflow, not a
+  refund.
+- A cash withdrawal is `cash_withdrawal`: Pondus makes it a transfer into the household's cash
+  account and the preview shows that leg as `otherLeg`.
 
 ## A new source, or a doubt about references
 
