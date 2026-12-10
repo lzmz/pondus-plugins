@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10 (a withholding is claimed from the conversation)
+
+- `pondus` 1.8.0: `claim_withholdings` moves withholding charges whose credit will not come to the
+  tax return, or puts them back, the way the Debt page does. `pondus-import` offers it for a charge
+  `get_pending_withholdings` lists as overdue once the user says the account will not return it.
+  A charge is now overdue once a later statement of its account is imported without the credit,
+  rather than after a fixed number of days.
+
 ## 2026-12-10 (balances without statements are checked)
 
 - `pondus` 1.7.0: a balance no statement shows, such as a wallet's dollars, is checked with the

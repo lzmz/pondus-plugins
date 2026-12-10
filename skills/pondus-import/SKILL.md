@@ -218,9 +218,10 @@ against itself, not what the account stores.
   where, and fix the cause, never the total.
 - `get_pending_withholdings` after a statement that charges or credits a withholding: say whether
   the credit it should have brought arrived. A charge marked `overdue` means a later statement came
-  without its credit; tell the user, who checks it with the bank or, when it will not come, moves
-  it to their tax return from the Debt page in Pondus. `toDeclare` is what the tax return claims,
-  by year: regimes no account credits back, and charges the user moved there (`claimedByUser`).
+  without its credit; tell the user, who checks it with the bank. When they say it will not come,
+  offer `claim_withholdings` for those charges, listing each with its date, amount and regime.
+  `toDeclare` is what the tax return claims, by year: regimes no account credits back, and charges
+  the user moved there (`claimedByUser`), which `claim_withholdings` with `claimed: false` puts back.
   Never add a movement to close one.
 - `check_payslip` on each pay day: the payslip net should match a bank credit. Say whether each
   payslip of the period is on file and whether it matches.
