@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10 (balances without statements are checked)
+
+- `pondus` 1.7.0: a balance no statement shows, such as a wallet's dollars, is checked with the
+  new `check_account_balance` instead of moving its opening balance. `pondus-import` (step 3b)
+  asks for the figure the app shows and what the difference was, and records it as parts that add
+  up to it; `pondus-review` offers to check the balances `get_setup_gaps` lists in
+  `balanceChecksDue`. `get_account_balances` carries each followed balance's `lastCheck`.
+
 ## 2026-12-10 (withholdings to be credited back)
 
 - `pondus` 1.6.0: a withholding row carries its `taxRegime`, the regime's identifier as printed,

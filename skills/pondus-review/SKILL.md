@@ -54,6 +54,12 @@ review, an amount to move to a goal). Offer to make the change; any write waits 
 `get_setup_gaps`: mention movements without a category and accounts missing a balance, and
 propose the fix. Do not apply it without a yes.
 
+- `balanceChecksDue` lists balances no statement shows (a wallet's dollars) whose last check is
+  over 35 days old (`due`) or that no longer match it (`drifted`: something was added on or
+  before that day). Offer to check each with `check_account_balance`: ask the user for the figure
+  their app shows and what the difference was, as `pondus-import` does in step 3b. Never fix one
+  with `set_opening_balance`, which rewrites the account's history.
+
 - A currency exchange recorded as a plain expense and income inflates both spending and income:
   `search_transactions` with `kinds` `income` and `expense` around the same day, and propose
   linking it with `link_movements` as an exchange.

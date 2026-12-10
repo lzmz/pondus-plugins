@@ -134,8 +134,17 @@ the user already has, and anything that does not is reported up front.
   a credit is missing.
 - **Currencies without statements.** If an account holds a currency whose statements the user
   cannot get (a dollar balance in a wallet that only issues peso statements), say so. Do not
-  rebuild it from the other currency's statements. Offer a dated opening balance from the figure
-  the user reads in their app (step 6) and a periodic reconciliation line for small yields.
+  rebuild it from the other currency's statements. The first time, it needs an opening balance
+  from the figure the user reads in their app (step 6). After that, never change the opening
+  balance to bring it back in line: check it with `check_account_balance`. Ask for the figure the
+  app shows today, read `get_account_balances` with that day, and ask what the difference was
+  (interest or a yield, spending or a fee such as a card debit in that currency, a transfer to or
+  from another of the user's accounts). Pass it as parts that add up to the difference exactly,
+  each with a category, or for a transfer the other account's movement when it is on file; a
+  transfer whose other side is not there yet waits in Review. A balance that already matches is
+  recorded with no part. `get_account_balances` shows each followed balance's `lastCheck`, and
+  `get_setup_gaps` lists in `balanceChecksDue` the ones over 35 days old or no longer matching:
+  offer to check those when the user is importing that account anyway.
 - Show what you found as one list next to the previews: the row, what the history says, what you
   propose.
 
@@ -251,7 +260,8 @@ Never guess one, and never fix a balance gap by changing it without finding the 
 
 An opening balance is per currency. When no statement exists for a currency (see step 3b), the
 figure the user reads in their app, dated the day they read it, is acceptable: say that earlier
-movements in that currency are ignored from that date. A balance gap of a few cents that is
+movements in that currency are ignored from that date. It is set once: a later difference with
+the app is a balance check (step 3b), which keeps the history and records what changed. A balance gap of a few cents that is
 constant across every statement date comes from the opening balance itself; confirm that by
 comparing `get_account_balances` at two or three old statement dates with the printed closing
 balances before changing it.
