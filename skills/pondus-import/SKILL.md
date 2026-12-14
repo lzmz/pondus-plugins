@@ -183,25 +183,42 @@ For each statement:
    row and size limits; split a longer statement.
 2. `submit_extracted_document`. The result returns the statement's printed balances and its
    checks. A statement with no movements is accepted for its balances alone and stores
-   nothing; use it for step 6 if the account needs an opening balance.
+   nothing; use it for step 6 if the account needs an opening balance. If it is refused
+   because too many drafts already wait, the refusal lists them as `openDrafts`. Show the user
+   each one by its type, statement date and suggested account, say which have a preview
+   waiting, and propose importing or discarding the ones they no longer need. Discard only the
+   drafts the user names, with `discard_import_drafts`: a discarded draft cannot be restored,
+   and its statement has to be submitted again to import it.
 3. `preview_import` with the `accountId` of the account; leave it out for a payslip, which
    lands in the payroll account. A row that lands in no account is refused, so every row of
    a multi-account file names its account. The preview lists movements a page at a time: call it again with `nextOffset`
    as `offset` and the same arguments to see the rest; that keeps the same `previewId`.
 4. Show the user, per statement: how many rows import, how many are skipped as already on
-   file, the rows refused and why, the history mismatches, and whether the count and balances
-   reconcile. If they do not, the preview is not ready: explain the gap, and preview again with
+   file, the rows refused and why, the history mismatches, the rows left in the default
+   category, and whether the count and balances reconcile. If they do not, the preview is not ready: explain the gap, and preview again with
    `acceptDiscrepancies` only if the user still wants it imported. A row in
    `ledgerMismatches` would move the account's balance against what the statement prints; it
    cannot be accepted. Correct its movement type or flow and submit the document again.
-5. Propose a category or kind for every history mismatch and every payee step 3b left to
-   check. Follow a consistent history; ask when it is mixed, new, a person, a large one-off, or
-   money that comes back (see "Money that comes back" below). Do not accept the preview's
-   default category or kind unchecked. List the changes you propose and why.
-6. Once the user says yes, `import_draft` with the `previewId` they saw. If some rows fail the
-   draft stays: preview it again to retry them. Then apply the approved category changes:
-   `categorize_movements` gives one category to many movements at once, `update_transaction`
-   changes one (its kind, payee or anything else).
+5. Propose a category or kind for every history mismatch, every row the preview left in the
+   default category, and every payee step 3b left to check, so nothing imports as the default
+   category unnoticed. Follow a consistent history (`get_payee_history`); for a payee with none,
+   pick from the user's own categories in `get_setup_context` the one that plainly fits what was
+   bought. Ask when the history is mixed, when nothing fits plainly, for a person, a large
+   one-off, or money that comes back (see "Money that comes back" below); never create a
+   category without a yes. Do not accept the preview's default category or kind unchecked. List
+   the changes you propose and why, grouped by category.
+6. Once the user agrees, put the categories in the draft itself. When `get_import_contract`
+   offers `categoryId` on each transaction, submit the document again with `categoryId` set on
+   the rows whose category the user agreed to, by the id `get_setup_context` lists (never one
+   from memory), and preview again. A category in the document wins over the rules; a row
+   refused with `unknownCategory` names an id that is not one of the user's: read
+   `get_setup_context` again. Check that each row landed where agreed before going on. A changed
+   kind goes in the document too (`movementType`, `flow`).
+7. Once the user says yes to that preview, `import_draft` with the `previewId` they saw. If some
+   rows fail the draft stays: preview it again to retry them. When the contract does not offer
+   `categoryId`, apply the approved categories now: `categorize_movements` gives one category to
+   many movements at once, `update_transaction` changes one (its kind, payee or anything
+   else).
 
 Import one statement at a time so each preview stays readable. Keep the `importRunId` each
 `import_draft` returns: it is how an import is taken back (step 5b).
@@ -269,6 +286,12 @@ balances before changing it.
 
 ## 7. Keep the rules current
 
+After each import, and above all after a first import, propose rules so the next statement
+arrives categorized: a new user starts with a few general rules only, so most payees fall to
+the default category until rules exist. Do it in the same session, once the import is checked,
+as one short list of proposed rules, each with the category, its terms and how many movements
+it would catch.
+
 - `get_rule_suggestions` lists references that repeat and that the user files under a
   category the rules do not give.
 - Test the terms with `preview_categorization_rule`; avoid short `contains` terms that catch
@@ -303,6 +326,7 @@ accounts; an exchange converts one currency into another and may sit in one acco
 - Fix a balance by editing an amount or an opening balance without finding the real cause.
 - Delete movements to make a balance match, or delete anything without the user's yes.
 - Use any way into Pondus other than its connector.
+- Name a category by an id you did not read from `get_setup_context` in this session.
 - Show a preview before comparing the rows with what is already on file (step 3b), or accept the
   preview's default category or kind without going through its history mismatches.
 - Call a statement imported or closed before `get_account_balances` matches each currency's

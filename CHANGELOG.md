@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-14 (movements import already categorized)
+
+- `pondus` 1.9.0: `pondus-import` proposes a category for every row the preview leaves in the
+  default category, not only for history mismatches, and once the user agrees puts each one in the
+  draft as `categoryId`, so movements import already categorized instead of being fixed afterwards.
+  After an import, a first one above all, it proposes rules for the payees that repeat. Needs the
+  Pondus connector version whose `get_import_contract` offers `categoryId`; with an older one it
+  still categorizes after importing. When Pondus refuses a statement because too many drafts
+  wait, it lists them and offers to discard the ones the user names (`discard_import_drafts`).
+
 ## 2026-12-10 (a withholding is claimed from the conversation)
 
 - `pondus` 1.8.0: `claim_withholdings` moves withholding charges whose credit will not come to the
