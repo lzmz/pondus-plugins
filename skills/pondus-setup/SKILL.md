@@ -103,11 +103,14 @@ movements at once), `update_transaction` (one) or a rule.
 
 ## 7. Budget and goals
 
-- Budget: base it on the months imported, using the typical month rather than the last one
-  (`get_category_variance` gives each bucket's usual range). Propose an amount per category or role, rounded, and
-  ask what the user wants to change. Create the period (`create_budget_period`), set its lines
-  (`set_budget_lines`) and offer to save it as a template for the next months
-  (`create_budget_template_from_period`).
+- Budget: a monthly plan, based on the months imported, using the typical month rather than the
+  last one (`get_category_variance` gives each bucket's usual range). Agree the expected monthly
+  income and what to put aside, and save the plan (`save_budget_plan`). Then go through the
+  bills: one that comes every month for about the same amount is fixed; one that comes every few
+  months (insurance, a yearly subscription) is non-monthly, with its amount and how many months
+  apart. Save each with its categories (`save_budget_line`). Everything else is flexible and
+  shares one pool, what is left after the bills and the savings: say how much that is, and
+  whether it covers the typical month's flexible spending.
 - Goals: ask what the user is saving for, how much and by when. Work out the monthly amount with
   their real savings (`get_financial_summary`), say whether it is realistic, and create the goal
   linked to the account that holds it (`create_savings_goal`).

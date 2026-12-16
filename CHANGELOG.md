@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-16 (a budget is a monthly plan)
+
+- `pondus` 1.10.0: a budget is one standing monthly plan per household: expected income, monthly
+  savings, fixed and non-monthly bills, and one flexible pool for everything else. `get_budget`
+  replaces `get_budgets` and reads this month against the plan; `save_budget_plan`,
+  `save_budget_line` and `delete_budget_line` replace the period and template tools.
+  `pondus-setup` agrees the plan and its bills with the user; `pondus-review` reports what is
+  left of the flexible pool and any bill over its amount.
+
 ## 2026-12-14 (movements import already categorized)
 
 - `pondus` 1.9.0: `pondus-import` proposes a category for every row the preview leaves in the

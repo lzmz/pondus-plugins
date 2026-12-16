@@ -31,9 +31,10 @@ figure is in. Work only through the Pondus connector tools (named like `get_setu
 
 ## 2. Plans
 
-- `get_budgets`: each running budget line, spent against planned, and what is left for the
-  rest of the period. Budgets run by month: for a shorter or longer period, compare
-  against the share of the budget that period covers and say so.
+- `get_budget`: the household's monthly plan and this month read against it - the flexible
+  pool and what is left of it per day, each fixed bill due, paid or over, and what is set aside
+  for each non-monthly bill. The plan runs by month: for a shorter or longer period, compare
+  against the share of the month that period covers and say so.
 - `get_goals`: each goal's progress, and whether the period's saving keeps it on track.
 - `get_savings_forecast` when the user asks where they are heading.
 
@@ -42,11 +43,11 @@ figure is in. Work only through the Pondus connector tools (named like `get_setu
 Lead with three lines: earned, spent, saved, each against a usual period of the same length. Then, briefly:
 
 - the two or three categories that moved most, with the movements behind them;
-- budgets over or close to their limit;
+- whether the flexible pool lasts the month, and any fixed bill that cost more than planned;
 - goals ahead or behind;
 - anything unusual worth a look.
 
-End with one or two suggestions the user can act on (a budget line to adjust, a subscription to
+End with one or two suggestions the user can act on (a bill to plan as fixed or non-monthly, a subscription to
 review, an amount to move to a goal). Offer to make the change; any write waits for a yes.
 
 ## 4. Loose ends
