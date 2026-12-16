@@ -218,7 +218,10 @@ For each statement:
    rows fail the draft stays: preview it again to retry them. When the contract does not offer
    `categoryId`, apply the approved categories now: `categorize_movements` gives one category to
    many movements at once, `update_transaction` changes one (its kind, payee or anything
-   else).
+   else). When the user says one purchase held different things (groceries and a gift in one
+   supermarket ticket), offer `split_movement` once it is imported, with the parts they name:
+   each part has its own category, amount, note and tags, and the parts add up to the
+   movement's amount. Never guess the parts from the merchant.
 
 Import one statement at a time so each preview stays readable. Keep the `importRunId` each
 `import_draft` returns: it is how an import is taken back (step 5b).

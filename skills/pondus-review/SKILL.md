@@ -67,6 +67,9 @@ propose the fix. Do not apply it without a yes.
 - Transfers still unlinked (`search_transactions` with `linked: false`) may be money that went
   to or came from someone else. Ask what they were before proposing a category.
 - To recategorize several movements at once, use `categorize_movements`.
+- A movement with `parts` is split: each part counts in its own category and it is not
+  uncategorized. Change its parts with `split_movement`, or give it one category again with
+  `unsplit_movement`, only after a yes.
 
 ## Questions
 

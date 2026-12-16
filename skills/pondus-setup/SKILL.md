@@ -91,7 +91,8 @@ gets the reporting role that fits (`assign_category_role`), since the role decid
 counts in income, spending and savings. Create them after a yes (`create_group`,
 `create_category`), then categorize the month: show the proposed category per payee, read
 `get_payee_history` when a payee already has one, and apply with `categorize_movements` (many
-movements at once), `update_transaction` (one) or a rule.
+movements at once), `update_transaction` (one), `split_movement` (one purchase the user says
+held several categories) or a rule.
 
 ## 6. Rules and recurring movements
 

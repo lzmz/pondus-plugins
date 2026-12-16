@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-16 (a movement is split among categories)
+
+- `pondus` 1.11.0: `split_movement` divides one income, expense or refund among parts, each with
+  its own category, amount, note and tags, adding up to the movement's amount; `unsplit_movement`
+  gives it one category again. An installment purchase is split once, for every installment.
+  `search_transactions` lists a split movement's `parts`, finds it by a part's category and no
+  longer calls it uncategorized; `get_payee_history` groups split movements apart, and rule
+  suggestions skip them. `pondus-import` and `pondus-setup` offer a split when the user says a
+  purchase held several things; `pondus-review` reads parts and changes them after a yes.
+
 ## 2026-12-16 (a budget is a monthly plan)
 
 - `pondus` 1.10.0: a budget is one standing monthly plan per household: expected income, monthly
