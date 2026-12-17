@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-17 (income counted once, loans and what repeats in the setup)
+
+- `pondus` 1.12.0: `pondus-setup` gains an income step for any user, with or without payslips:
+  with one on file, the bank credit for its net is linked as a transfer from the payroll account
+  instead of counting the pay twice, a payslip that prints only totals is imported as printed,
+  and tax the payslip returns lowers that tax. It asks about loans the user owes, even with no
+  statement, and offers to schedule their payments. An account connected in the app starts its
+  movements on the month chosen for the history, with an opening balance on that day. `check_payslip` marks a credit for the net
+  stored as income (`countedTwice`); `import_draft` looks for movements that repeat, as the app
+  does, and reports `newRecurringPatterns`; `get_setup_gaps` adds `planning` (budget, goals,
+  recurring movements, unconfirmed patterns), which `pondus-setup` and `pondus-review` read.
+  Needs the Pondus connector version that returns those fields; with an older one the skills
+  work as before.
+
 ## 2026-12-16 (a movement is split among categories)
 
 - `pondus` 1.11.0: `split_movement` divides one income, expense or refund among parts, each with

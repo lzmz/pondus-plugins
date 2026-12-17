@@ -55,6 +55,11 @@ review, an amount to move to a goal). Offer to make the change; any write waits 
 `get_setup_gaps`: mention movements without a category and accounts missing a balance, and
 propose the fix. Do not apply it without a yes.
 
+- `planning` says what is still empty: no budget (`hasBudget`), no goals, no recurring
+  movements, and repeating movements Pondus found that nobody confirmed (`suggestedPatterns`).
+  Mention each in a line and offer the step that fills it, once; skip what the user already
+  said they do not want.
+
 - `balanceChecksDue` lists balances no statement shows (a wallet's dollars) whose last check is
   over 35 days old (`due`) or that no longer match it (`drifted`: something was added on or
   before that day). Offer to check each with `check_account_balance`: ask the user for the figure

@@ -244,7 +244,18 @@ against itself, not what the account stores.
   the user moved there (`claimedByUser`), which `claim_withholdings` with `claimed: false` puts back.
   Never add a movement to close one.
 - `check_payslip` on each pay day: the payslip net should match a bank credit. Say whether each
-  payslip of the period is on file and whether it matches.
+  payslip of the period is on file and whether it matches. The payslip's lines already count the
+  pay as income, so a matching credit marked `countedTwice` (stored as income) counts it a second
+  time: offer to add a transfer out of the payroll account for that amount on that day
+  (`add_movements`) and link it to the credit (`link_movements`). Never propose a rule that gives
+  that credit an income category. When the user has no payslip for a pay day, the bank credit is
+  the income and needs nothing more.
+- Payslip lines that return tax withheld earlier stay in the category of the tax they return, so
+  they lower that tax instead of counting as other income. A payslip that prints only totals is
+  imported as printed: say its breakdown is missing.
+- `import_draft` reports `newRecurringPatterns`, the repeating movements Pondus found for the
+  first time. When there are any, list them (`get_detected_patterns`) in the report and offer to
+  schedule the ones the user confirms (`create_recurring_rule`).
 - `get_setup_gaps`: accounts without an opening balance, and movements left without a
   category.
 - `search_transactions` for the period's largest movements and anything that looks odd (an
