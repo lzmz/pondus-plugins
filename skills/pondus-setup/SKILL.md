@@ -120,7 +120,8 @@ counts in income, spending and savings. Create them after a yes (`create_group`,
 `create_category`), then categorize the month: show the proposed category per payee, read
 `get_payee_history` when a payee already has one, and apply with `categorize_movements` (many
 movements at once), `update_transaction` (one), `split_movement` (one purchase the user says
-held several categories) or a rule.
+held several categories) or a rule. Tags (`create_tag`, `tag_movements`) group movements across
+categories, such as a trip or a move; offer them only when the user names such a thing.
 
 ## 7. Rules and recurring movements
 

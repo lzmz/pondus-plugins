@@ -25,6 +25,8 @@ figure is in. Work only through the Pondus connector tools (named like `get_setu
   spending and savings, and the savings rate.
 - `get_category_variance` over the last year: which buckets were above or below their usual
   range in the period.
+- `get_tag_totals` for the period when the user has tags: what each one (a trip, a move) came
+  to across categories.
 - `search_transactions` for the period's largest movements and anything new: a payee not seen
   before, a subscription that started, a refund, an installment plan that began
   (`get_debt_summary`), a withholding whose credit did not arrive (`get_pending_withholdings`).
@@ -75,12 +77,17 @@ propose the fix. Do not apply it without a yes.
 - A movement with `parts` is split: each part counts in its own category and it is not
   uncategorized. Change its parts with `split_movement`, or give it one category again with
   `unsplit_movement`, only after a yes.
+- To tag movements that belong together across categories (a trip, a move, what work will pay
+  back), use `tag_movements`, after a yes; `create_tag` makes a tag that does not exist yet. A
+  shared movement takes only its shared household's tags.
 
 ## Questions
 
 For a question such as "how much did I spend on delivery this year", use `search_transactions`
 with the period and the category or payee, and say how many movements the answer covers. If the
-search may miss some (a payee written several ways), say so and show the variants found.
+search may miss some (a payee written several ways), say so and show the variants found. For
+"how much did the trip cost", use `get_tag_totals`, and `search_transactions` with its `tagId` for
+the movements behind it.
 
 ## Do not
 

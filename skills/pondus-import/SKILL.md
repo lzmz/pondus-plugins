@@ -221,7 +221,9 @@ For each statement:
    else). When the user says one purchase held different things (groceries and a gift in one
    supermarket ticket), offer `split_movement` once it is imported, with the parts they name:
    each part has its own category, amount, note and tags, and the parts add up to the
-   movement's amount. Never guess the parts from the merchant.
+   movement's amount. Never guess the parts from the merchant. When the user says some movements
+   belong to one thing across categories (a trip, a move), offer to tag them with
+   `tag_movements` once imported, creating the tag with `create_tag` if it is new.
 
 Import one statement at a time so each preview stays readable. Keep the `importRunId` each
 `import_draft` returns: it is how an import is taken back (step 5b).

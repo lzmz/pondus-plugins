@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-17 (tags across categories)
+
+- `pondus` 1.13.0: `create_tag` makes a tag in the user's household or a shared one, and
+  `tag_movements` puts tags on movements and takes them off; a shared movement takes only its
+  household's tags. `get_tag_totals` says what each tag came to over a period, and
+  `search_transactions` finds a movement by its tag or a part's and lists the tags it carries.
+  `pondus-review` reports tag totals and answers "how much did the trip cost"; `pondus-import` and
+  `pondus-setup` offer to tag movements the user says belong together.
+
 ## 2026-12-17 (income counted once, loans and what repeats in the setup)
 
 - `pondus` 1.12.0: `pondus-setup` gains an income step for any user, with or without payslips:
